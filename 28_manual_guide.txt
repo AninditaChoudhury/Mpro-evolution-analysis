@@ -1,0 +1,52 @@
+MANUAL GUIDE (program 28). Steps done on a web server or a GPU machine.
+NOTHING in this guide was run by me unless it says TESTED. Check each item before you rely on it.
+
+A. Standard selection tests (HyPhy: FEL, MEME, aBSREL) on a web server. [UNTESTED]
+ 1. Run programs 23 and 24 first. Program 24 makes one codon alignment per subgenus:
+    step12_codon_aln_<subgenus>.fasta (no stop codons, in frame) and
+    step12_codon_columns_<subgenus>.csv (codon number in the alignment -> Mpro residue number).
+ 2. Open https://www.datamonkey.org and choose a method:
+    FEL (sites under pervasive selection), MEME (episodic), aBSREL (branches).
+    Method pages: https://help.datamonkey.org/methods/fel.html , meme.html , absrel.html
+ 3. Upload ONE subgenus file at a time. The server needs a multiple alignment of at least 3 coding sequences
+    (https://help.datamonkey.org/guide/data_files.html). Start with Sarbecovirus, Embecovirus, Igacovirus, Buldecovirus.
+ 4. Datamonkey reports site numbers of the alignment. Translate them with the *_codon_columns_*.csv file
+    to Mpro residue numbers (41, 116, 117, 145).
+ 5. Compare with step12_sites_of_interest.csv from program 24. Report differences honestly.
+ Local alternative: HyPhy (https://github.com/veg/hyphy; bioconda recipe https://bioconda.github.io/recipes/hyphy/README.html).
+ On Windows this would need WSL. [not verified]
+
+B. GEMME through the ProteoCast server. [UNTESTED]
+ 1. Run program 17. It makes msa/uniref.a3m (query first, gapless).
+ 2. Open https://proteocast.ijm.fr/documentation/ and follow it. The server accepts your own alignment
+    (FASTA, A3M or A2M); a few hundred sequences or more are recommended (program 17 gives 525).
+ 3. Compare its scores with the experimental column: Spearman per variant. Published GEMME on this scan: 0.558 (ProteinGym).
+
+C. PoET. [UNTESTED]
+ - Local: code https://github.com/OpenProteinAI/PoET (MIT). Weights: CC BY-NC-SA 4.0, ACADEMIC USE ONLY
+   (https://zenodo.org/records/11062361), about 400 MB. Needs an NVIDIA GPU (the authors say it cannot run on CPU;
+   tested on A100 40 GB). Not possible on a normal Windows PC.
+ - PoET-2: https://github.com/OpenProteinAI/PoET-2 (Apache-2.0). Linux with an NVIDIA GPU.
+ - Hosted API: https://docs.openprotein.ai/models/poet/ . Account and cost NOT checked.
+ - Published PoET score on this scan: 0.667 (program 18).
+
+D. EVE. [UNTESTED]
+ https://github.com/OATML-Markslab/EVE (MIT). Trains one VAE per protein; the list of software includes
+ cudatoolkit 11.0, so a GPU is expected. The authors build the alignment with jackhmmer on UniRef100.
+ Published EVE ensemble on this scan: 0.605 (program 18).
+
+E. EVmutation / plmc. [UNTESTED]
+ plmc (https://github.com/debbiemarkslab/plmc) is a C program written for Linux; a Windows route is not verified.
+ Program 16 (mean-field DCA) is the substitute I could run.
+
+F. Free GPU on Google Colab. [UNTESTED]
+ A Colab notebook with a GPU could run PoET-2 or EVE. I have not tried it. Check the licence first
+ (PoET weights: academic, non-commercial).
+
+G. Full ProteinGym data. [UNTESTED]
+ https://proteingym.org/download . The zero-shot substitution scores zip is 4.4 GB; alignments are separate.
+ Program 18 reads only the one Mpro file. A real multi-protein comparison would need the full data.
+
+H. AlphaFold DB / ColabFold models for the structure check. [NOT DONE]
+ Only ESMFold was used (programs 21, 22). AlphaFold DB (https://alphafold.ebi.ac.uk) or ColabFold
+ (https://github.com/sokrypton/ColabFold) models would be an independent check.
