@@ -1,5 +1,6 @@
 # Step 9: (a) residue 116 and 117 states per SUBGENUS (Gamma/Delta have Cys at 116, not 117: is the site "absent" or "shifted"?)
-#         (b) which other columns covary with column 117 (mutual information, APC-corrected, cluster-weighted): candidate compensating residues.
+#         (b) which other columns covary with column 117 (mutual information, weighted so each 95% identity cluster counts once, ranked by MI minus the column mean): candidate compensating residues, hypotheses only.
+#         This is an exploratory candidate finder. The coupling strength reported in the paper comes from program 16 (mean-field DCA, 80% clusters, average product correction, top ten couplings per position).
 # Needs: numpy pandas ; your alignment + genus table ; step1b_clusters.csv ; taxid_subgenus.csv
 # Usage: py step9_116_117_and_coupling.py ALIGNMENT.clustal GENUS.csv
 import sys, re, collections, numpy as np, pandas as pd
@@ -39,8 +40,7 @@ mi = np.zeros(L)
 for j in range(L):
     Oj = onehot(j); pj = (Oj * w[:, None]).sum(0); J = (O * w[:, None]).T @ Oj
     nz = J > 0; mi[j] = (J[nz] * np.log(J[nz] / np.outer(p_i, pj)[nz])).sum()
-apc = mi.mean() * 0 + 0; mi_mean_j = mi.mean(); mic = mi - mi.mean() * mi / max(mi.mean(), 1e-9) * 0   # simple: rank by raw MI minus mean
-mic = mi - mi_mean_j
+mi_mean_j = mi.mean(); mic = mi - mi_mean_j   # rank by mutual information minus the column mean
 inv = {col: p for p, col in pos2col.items()}
 top = [(inv.get(j), round(float(mic[j]), 3)) for j in np.argsort(-mic)[:15] if j != c and inv.get(j)]
 print("Top columns covarying with residue 117 (Mpro numbering, MI minus column-mean):", top)

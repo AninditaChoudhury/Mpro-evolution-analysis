@@ -105,4 +105,4 @@ if __name__ == "__main__":
     df["state"] = pd.cut(df.d_SG117_SG145, [0, 2.5, 4, 8, 20], labels=["disulfide <2.5", "close 2.5-4", "intermediate 4-8", "far >8"])
     print(df.state.value_counts(dropna=False))
     print(df[["d_SG117_SG145", "d_SG145_NE2_41", "sasa_SG117", "sasa_SG145"]].describe().round(2))
-    print("chains:", len(df), "entries:", df.pdb.nunique())
+    print("chains:", len(df), "entries_with_mpro:", df.pdb.nunique())
